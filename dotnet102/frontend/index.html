@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+
+    <h1> Simple javascript test </h1>
+    <p>Enter your name:</p>
+
+    <input id="name" type="text">
+
+    <button onclick="sayHello()">
+        Call API
+    </button>
+
+    <p id="message"></p>
+
+    <script>
+        function sayHello() {
+
+            var name = document.getElementById("name").value;
+
+            fetch("http://localhost:5102/api/demo?name=" + encodeURIComponent(name))
+                .then(function (response) {
+                    return response.text();
+                })
+                .then(function (result) {
+                    document.getElementById("message").innerText = result;
+                });
+        }
+    </script>
+
+</body>
+</html>
